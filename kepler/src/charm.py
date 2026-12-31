@@ -36,9 +36,9 @@ class KosmosCharm(ops.CharmBase):
     def _on_upgrade_charm(self, event: ops.UpgradeCharmEvent) -> None:
         """Record that an upgrade-charm event was observed.
 
-        Juju fires upgrade-charm when a resource is attached with new content. The
-        integration tests use the distinctive log marker below to detect whether an
-        upgrade-charm event was triggered after attaching a resource.
+        The integration tests count a distinctive log marker in the model debug log
+        to detect whether an upgrade-charm event was triggered after attaching a
+        resource.
         """
         logger.info("upgrade-charm-fired")
 

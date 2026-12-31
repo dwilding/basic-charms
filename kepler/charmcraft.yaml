@@ -62,4 +62,5 @@ resources:
   # resource with the same content triggers an upgrade-charm event.
   config-file:
     type: file
+    filename: config.txt
     description: A file resource used by the integration tests.
