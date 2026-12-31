@@ -31,6 +31,16 @@ class KosmosCharm(ops.CharmBase):
         super().__init__(framework)
         self.pebble_service_name = "fastapi-service"
         framework.observe(self.on["demo-server"].pebble_ready, self._on_demo_server_pebble_ready)
+        framework.observe(self.on.upgrade_charm, self._on_upgrade_charm)
+
+    def _on_upgrade_charm(self, event: ops.UpgradeCharmEvent) -> None:
+        """Record that an upgrade-charm event was observed.
+
+        Juju fires upgrade-charm when a resource is attached with new content. The
+        integration tests use the distinctive log marker below to detect whether an
+        upgrade-charm event was triggered after attaching a resource.
+        """
+        logger.info("upgrade-charm-fired")
 
     def _on_demo_server_pebble_ready(self, event: ops.PebbleReadyEvent) -> None:
         """Define and start a workload using the Pebble API."""

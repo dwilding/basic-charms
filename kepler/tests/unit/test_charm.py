@@ -51,3 +51,21 @@ def test_pebble_layer():
         state_out.get_container(container.name).service_statuses["fastapi-service"]
         == ops.pebble.ServiceStatus.ACTIVE
     )
+
+
+def test_upgrade_charm_logs_marker():
+    ctx = testing.Context(KosmosCharm)
+    container = testing.Container(name="demo-server", can_connect=True)
+    state_in = testing.State(containers={container}, leader=True)
+    ctx.run(ctx.on.upgrade_charm(), state_in)
+    assert any(line.message == "upgrade-charm-fired" for line in ctx.juju_log)
+
+
+def test_upgrade_charm_marker_survives_pebble_ready():
+    ctx = testing.Context(KosmosCharm)
+    container = testing.Container(name="demo-server", can_connect=True)
+    state = testing.State(containers={container}, leader=True)
+    state = ctx.run(ctx.on.upgrade_charm(), state)
+    state = ctx.run(ctx.on.pebble_ready(container), state)
+    assert any(line.message == "upgrade-charm-fired" for line in ctx.juju_log)
+    assert state.unit_status == testing.ActiveStatus()
